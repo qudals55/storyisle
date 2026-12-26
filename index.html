@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryIsle: a storybook app for ages 3–8 (in development)</title>
+<style>
+  body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#faf7f0;color:#232638}
+  header{background:#27315c;color:#fff;padding:56px 24px 48px;text-align:center}
+  header h1{margin:0;font-size:44px} header p{margin:8px auto 0;max-width:520px}
+  .status{display:inline-block;margin-top:20px;padding:4px 14px;border:1px solid #ffffff80;border-radius:99px;font-size:14px}
+  main{max-width:720px;margin:0 auto;padding:16px 24px 48px}
+  h2{font-size:22px;margin:36px 0 8px}
+  .screens{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  figure{margin:0;width:200px;text-align:center} figure img{width:100%;border-radius:18px;box-shadow:0 2px 12px #0002}
+  figcaption{font-size:14px;color:#666;margin-top:6px}
+  a{color:#27315c}
+</style>
+</head>
+<body>
+<header>
+  <h1>StoryIsle</h1>
+  <p>A storybook app where children aged 3–8 explore islands of stories, read them together, and listen at bedtime.</p>
+  <span class="status">In development · not yet released · working title</span>
+</header>
+<main>
+  <h2>What we are building</h2>
+  <ul>
+    <li>A small library of reviewed picture books: 20 planned, both adapted folk tales and new stories.</li>
+    <li>Two reading levels for each book: ages 3–5 and ages 6–8.</li>
+    <li>Ways to read: on your own, together, listening, and a calm bedtime mode.</li>
+    <li>A story map and a “story passport” with stamps. No rankings.</li>
+    <li>Korean and English first, for Korea and the United States. More languages later.</li>
+  </ul>
+
+  <section id="screens" hidden>
+    <h2>Design mockups</h2>
+    <div class="screens">
+      <figure hidden><img data-src="screens/bookstore.png" alt="Design mockup of the story bookstore"><figcaption>Story bookstore</figcaption></figure>
+      <figure hidden><img data-src="screens/map.png" alt="Design mockup of the story map"><figcaption>Story map</figcaption></figure>
+      <figure hidden><img data-src="screens/reading.png" alt="Design mockup of the reading screen"><figcaption>Reading</figcaption></figure>
+    </div>
+  </section>
+
+  <h2>How narration works</h2>
+  <ul>
+    <li>Narration is text-to-speech, generated in advance from approved story text.</li>
+    <li>A person listens to and approves the audio before release.</li>
+    <li>The app does not call any AI service while a child is using it.</li>
+    <li>Audio files are delivered from our own server and can be saved for offline reading.</li>
+    <li>No voice cloning.</li>
+  </ul>
+
+  <h2>AI and human review</h2>
+  <p>Stories and illustrations are created with AI tools and are reviewed by a person before release.</p>
+
+  <h2>Child safety and privacy (planned for the first version)</h2>
+  <ul>
+    <li>No ads and no third-party tracking.</li>
+    <li>No account sign-up. Child profiles and reading records stay on the device.</li>
+    <li>Settings are behind a parent check.</li>
+    <li>Free, with no in-app purchases.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Built by an individual developer. <a href="mailto:kokoko514@naver.com">kokoko514@naver.com</a></p>
+</main>
+<script>
+  // screens 폴더에 있는 그림만 보여준다.
+  document.querySelectorAll('img[data-src]').forEach(img => {
+    img.onload = () => { img.parentElement.hidden = false; document.getElementById('screens').hidden = false; };
+    img.src = img.dataset.src;
+  });
+</script>
+</body>
+</html>
